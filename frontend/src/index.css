@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: light --default;
+}
+
+/* ==========================================================================
+   Betaservice
+   --------------------------------------------------------------------------
+   The palette is fixed. What changes between components is the ROLE a colour
+   plays, so intent stays readable even if the values are ever swapped.
+
+   secondary  orange #F97316   action   primary CTA, active nav, one accent
+                                        word in a headline, selected state,
+                                        rating stars
+   primary    green  #16A34A   trust    verification, availability, success,
+                                        quiet links
+   neutral    ink    #1F2937   structure headings, body copy, borders
+   base-100/200                surface  panels, alternating bands, space
+
+   Rules that keep the language consistent:
+   - one orange element per viewport section, never two competing CTAs
+   - green is never used as a button fill
+   - three radii only: field (controls), box (panels), and 2rem media frames
+   - two shadows only: shadow-sm on resting panels, one soft float on badges
+   ========================================================================== */
+
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  prefersdark: false;
+  color-scheme: "light";
+  --color-base-100: #ffffff;
+  --color-base-200: #f8fafc;
+  --color-base-300: #e2e8f0;
+  --color-base-content: #1f2937;
+  --color-primary: #16A34A;
+  --color-primary-content: #FFFFFF;
+  --color-secondary: #F97316;
+  --color-secondary-content: #FFFFFF;
+  --color-accent: #15803D;
+  --color-accent-content: #FFFFFF;
+  --color-neutral: #1f2937;
+  --color-neutral-content: #ffffff;
+  --color-info: #0EA5E9;
+  --color-info-content: #FFFFFF;
+  --color-success: #16A34A;
+  --color-success-content: #FFFFFF;
+  --color-warning: #EA580C;
+  --color-warning-content: #FFFFFF;
+  --color-error: #DC2626;
+  --color-error-content: #FFFFFF;
+  --radius-selector: 0.75rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
