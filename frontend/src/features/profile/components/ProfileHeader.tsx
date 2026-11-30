@@ -1,7 +1,6 @@
 import { BadgeCheck, Clock, MapPin } from "lucide-react";
 import ProfileAvatar from "./ProfileAvatar";
 import type { Profile } from "../types/profile.types";
-import { VERIFICATION_ENABLED } from "@/lib/verification";
 
 type ProfileHeaderProps = {
     firstName: string;
@@ -18,7 +17,7 @@ export default function ProfileHeader({ firstName, lastName, email, profile, loc
 
     return (
         <header className="border-b border-base-300 pb-10">
-            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-base-content/50">
+            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-muted">
                 <span className="h-px w-6 shrink-0 bg-secondary" aria-hidden="true" />
                 {isProvider ? "Provider account" : "Customer account"}
             </p>
@@ -30,14 +29,14 @@ export default function ProfileHeader({ firstName, lastName, email, profile, loc
                     <h1 className="text-3xl font-extrabold leading-[1.05] tracking-tight sm:text-[2.5rem]">
                         {fullName}
                     </h1>
-                    <p className="mt-2 text-sm text-base-content/60">{email}</p>
+                    <p className="mt-2 text-sm text-muted">{email}</p>
                 </div>
             </div>
 
             <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-                {isProvider && VERIFICATION_ENABLED && (
+                {isProvider && (
                     <span
-                        className={`flex items-center gap-1.5 ${isVerified ? "text-primary" : "text-base-content/55"}`}
+                        className={`flex items-center gap-1.5 ${isVerified ? "text-primary-text" : "text-muted"}`}
                     >
                         {isVerified ? (
                             <BadgeCheck className="size-4" aria-hidden="true" />
@@ -49,7 +48,7 @@ export default function ProfileHeader({ firstName, lastName, email, profile, loc
                 )}
 
                 {locationLabel ? (
-                    <span className="flex items-center gap-1.5 text-base-content/55">
+                    <span className="flex items-center gap-1.5 text-muted">
                         <MapPin className="size-4" aria-hidden="true" />
                         {locationLabel}
                     </span>

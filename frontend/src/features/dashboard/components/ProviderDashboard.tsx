@@ -69,7 +69,7 @@ export default function ProviderDashboard() {
                 />
                 <StatTile
                     label="Rating"
-                    value={averageRating !== null ? averageRating.toFixed(1) : "—"}
+                    value={averageRating !== null ? averageRating.toFixed(1) : "â€”"}
                     hint={totalReviews === 0 ? "No reviews yet" : "out of 5"}
                 />
                 <StatTile
@@ -99,7 +99,7 @@ export default function ProviderDashboard() {
 
             <AccountActionsCard />
 
-            <p className="border-t border-base-300 pt-6 text-sm text-base-content/50">
+            <p className="border-t border-base-300 pt-6 text-sm text-muted">
                 Customers see your services, location, verification and rating. Keep them accurate.
             </p>
         </div>

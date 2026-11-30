@@ -23,7 +23,7 @@ export default function ContactCard({ provider }: ContactCardProps) {
 
     return (
         <section className="border-t border-base-300 pt-6">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-base-content/50">Contact</h2>
+            <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">Contact</h2>
             <p className="mt-3 text-sm leading-6 text-base-content/70">
                 Reach out directly to arrange your service.
             </p>
@@ -69,11 +69,11 @@ export default function ContactCard({ provider }: ContactCardProps) {
             </div>
 
             {!hasEmail && !hasPhone ? (
-                <p className="mt-4 text-sm text-base-content/60">
+                <p className="mt-4 text-sm text-muted">
                     This provider has not added contact details yet.
                 </p>
             ) : (
-                <p className="mt-4 text-xs leading-5 text-base-content/45">
+                <p className="mt-4 text-xs leading-5 text-muted">
                     Contact details are shared by the provider for customer enquiries.
                 </p>
             )}

@@ -13,7 +13,6 @@ from .views import (
     UserAPIView,
     VerifyEmailAPIView,
     csrf_view,
-    test_view,
 )
 
 urlpatterns = [
@@ -31,5 +30,4 @@ urlpatterns = [
     # Reads the refresh token from the HttpOnly cookie and writes the rotated
     # access/refresh pair back as cookies (ROTATE_REFRESH_TOKENS is enabled).
     path('token/refresh/', CookieTokenRefreshView.as_view(), name='token_refresh'),
-    path('test-email/', test_view), # temporary route will be deleted after use
 ]

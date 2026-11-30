@@ -91,7 +91,7 @@ const LoginPage = () => {
         />
 
         <div className="flex justify-end">
-          <Link to="/forgot-password" className="text-sm font-semibold text-primary hover:underline hover:underline-offset-4">
+          <Link to="/forgot-password" className="text-sm font-semibold text-primary-text hover:underline hover:underline-offset-4">
             Forgot password?
           </Link>
         </div>

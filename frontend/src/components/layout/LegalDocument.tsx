@@ -29,7 +29,7 @@ export default function LegalDocument({ title, description, sections, draftNotic
                     aria-label="On this page"
                     className="hidden h-fit border-t border-base-300 pt-5 lg:sticky lg:top-28 lg:block"
                 >
-                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-base-content/45">
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
                         On this page
                     </p>
                     <ul className="mt-4 space-y-2.5 text-sm">
@@ -37,7 +37,7 @@ export default function LegalDocument({ title, description, sections, draftNotic
                             <li key={section.id}>
                                 <a
                                     href={`#${section.id}`}
-                                    className="text-base-content/60 transition-colors hover:text-base-content hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                                    className="text-muted transition-colors hover:text-base-content hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                                 >
                                     {section.title}
                                 </a>
@@ -47,7 +47,7 @@ export default function LegalDocument({ title, description, sections, draftNotic
                 </nav>
 
                 <div className="max-w-3xl">
-                    <p className="text-sm text-base-content/50">Last updated {siteConfig.lastUpdated}</p>
+                    <p className="text-sm text-muted">Last updated {siteConfig.lastUpdated}</p>
 
                     {draftNotice ? (
                         <div className="mt-6">

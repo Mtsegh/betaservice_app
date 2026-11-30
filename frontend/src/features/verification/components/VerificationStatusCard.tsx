@@ -16,7 +16,7 @@ export default function VerificationStatusCard() {
 
     if (!VERIFICATION_ENABLED) {
         return (
-            <div className="flex items-center gap-2 text-xs text-base-content/50">
+            <div className="flex items-center gap-2 text-xs text-muted">
                 <Clock className="size-3.5" aria-hidden="true" />
                 <span>Coming soon</span>
             </div>
@@ -25,7 +25,7 @@ export default function VerificationStatusCard() {
 
     if (isPending || status === null) {
         return (
-            <div className="flex items-center gap-2 text-xs text-base-content/40">
+            <div className="flex items-center gap-2 text-xs text-muted">
                 <Clock className="size-3.5 animate-spin" aria-hidden="true" />
                 <span>Loading verification status...</span>
             </div>
@@ -49,14 +49,14 @@ export default function VerificationStatusCard() {
             )}
             <span className="text-xs font-medium">{STATUS_LABELS[status]}</span>
             {attempts > 0 && (
-                <span className="text-xs text-base-content/40">
-                    • {attempts} / {maxAttempts} attempts
+                <span className="text-xs text-muted">
+                    â€¢ {attempts} / {maxAttempts} attempts
                 </span>
             )}
             {!isVerified && (
                 <Link
                     to="/verification"
-                    className="text-xs text-primary underline underline-offset-4 hover:no-underline"
+                    className="text-xs text-primary-text underline underline-offset-4 hover:no-underline"
                 >
                     {canRetry ? "Continue" : "Contact support"}
                 </Link>

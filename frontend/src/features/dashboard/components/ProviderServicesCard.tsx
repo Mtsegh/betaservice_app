@@ -19,7 +19,7 @@ export default function ProviderServicesCard({
         <SectionCard title="Services and reputation" description="What you offer and how customers rate you.">
             <div className="space-y-8">
                 <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-base-content/45">
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
                         Services you offer
                     </p>
                     {services.length > 0 ? (
@@ -51,7 +51,7 @@ export default function ProviderServicesCard({
                 </div>
 
                 <div className="border-t border-base-300 pt-6">
-                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-base-content/45">
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
                         Reputation
                     </p>
                     <div className="mt-3">

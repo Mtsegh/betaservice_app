@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import type { PublicProvider } from "../types/provider.types";
 import StatusBadge from "@/components/ui/StatusBadge";
 import RatingDisplay from "@/components/ui/RatingDisplay";
-import { VERIFICATION_ENABLED } from "@/lib/verification";
 
 function getInitials(name: string): string {
     const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -25,7 +24,7 @@ export default function ProviderCard({ provider }: { provider: PublicProvider })
     const serviceNames = provider.services.slice(0, 3).map((service) => service.service_name);
     const extraServices = provider.services.length - serviceNames.length;
     const servicesLabel =
-        serviceNames.join(" · ") + (extraServices > 0 ? ` · +${extraServices} more` : "");
+        serviceNames.join(" Â· ") + (extraServices > 0 ? ` Â· +${extraServices} more` : "");
     const location = locationLabel(provider);
 
     return (
@@ -59,22 +58,18 @@ export default function ProviderCard({ provider }: { provider: PublicProvider })
                             {provider.name}
                         </h3>
 
-                        {VERIFICATION_ENABLED && (
-                            <>
-                                {provider.verified ? (
-                                    <StatusBadge tone="success" icon={<BadgeCheck className="size-3.5" aria-hidden="true" />}>
-                                        Verified
-                                    </StatusBadge>
-                                ) : (
-                                    <StatusBadge tone="neutral" icon={<ShieldAlert className="size-3.5" aria-hidden="true" />}>
-                                        Unverified
-                                    </StatusBadge>
-                                )}
-                            </>
+                        {provider.verified ? (
+                            <StatusBadge tone="success" icon={<BadgeCheck className="size-3.5" aria-hidden="true" />}>
+                                Verified
+                            </StatusBadge>
+                        ) : (
+                            <StatusBadge tone="neutral" icon={<ShieldAlert className="size-3.5" aria-hidden="true" />}>
+                                Unverified
+                            </StatusBadge>
                         )}
 
                         {provider.is_sponsored ? (
-                            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-base-content/45">
+                            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
                                 Sponsored
                             </span>
                         ) : null}
@@ -84,7 +79,7 @@ export default function ProviderCard({ provider }: { provider: PublicProvider })
                         <p className="mt-2 truncate text-sm text-base-content/70">{servicesLabel}</p>
                     ) : null}
 
-                    <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-base-content/60">
+                    <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
                         {location ? (
                             <span className="inline-flex items-center gap-1.5">
                                 <MapPin className="size-3.5 shrink-0 text-base-content/35" aria-hidden="true" />
@@ -110,7 +105,7 @@ export default function ProviderCard({ provider }: { provider: PublicProvider })
                         count={provider.stats.total_reviews}
                     />
 
-                    <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-base-content group-hover:text-secondary">
+                    <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-base-content group-hover:text-secondary-text">
                         View profile
                         <ArrowUpRight className="size-4" aria-hidden="true" />
                     </span>

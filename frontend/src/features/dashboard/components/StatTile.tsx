@@ -13,9 +13,9 @@ type StatTileProps = {
 export default function StatTile({ label, value, hint }: StatTileProps) {
     return (
         <div className="border-t border-base-300 pt-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-base-content/45">{label}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">{label}</p>
             <p className="mt-3 text-[2rem] font-extrabold leading-none tabular-nums tracking-tight">{value}</p>
-            {hint ? <p className="mt-2 text-xs leading-5 text-base-content/50">{hint}</p> : null}
+            {hint ? <p className="mt-2 text-xs leading-5 text-muted">{hint}</p> : null}
         </div>
     );
 }

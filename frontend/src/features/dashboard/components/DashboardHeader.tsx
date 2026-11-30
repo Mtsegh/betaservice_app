@@ -31,7 +31,7 @@ export default function DashboardHeader({
         <header className="border-b border-base-300 pb-10">
             <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                    <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-base-content/50">
+                    <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-muted">
                         <span className="h-px w-6 shrink-0 bg-secondary" aria-hidden="true" />
                         {roleLabel} account
                     </p>

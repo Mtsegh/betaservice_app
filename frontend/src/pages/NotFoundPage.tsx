@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 export default function NotFoundPage() {
     return (
         <div className="mx-auto flex min-h-[60vh] w-full max-w-7xl flex-col justify-center px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
-            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-base-content/50">
+            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-muted">
                 <span className="h-px w-6 shrink-0 bg-secondary" aria-hidden="true" />
                 Error 404
             </p>
@@ -23,7 +23,7 @@ export default function NotFoundPage() {
                 </Link>
                 <Link
                     to="/providers"
-                    className="text-sm font-semibold text-primary hover:underline hover:underline-offset-4"
+                    className="text-sm font-semibold text-primary-text hover:underline hover:underline-offset-4"
                 >
                     Browse services
                 </Link>

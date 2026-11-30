@@ -40,7 +40,7 @@ export default function AboutUsPage() {
             <div className="space-y-16 lg:space-y-24">
                 <section className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
                     <div className="lg:col-span-6">
-                        <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-base-content/50">
+                        <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-muted">
                             <span className="h-px w-6 shrink-0 bg-secondary" aria-hidden="true" />
                             Our mission
                         </p>
@@ -111,7 +111,7 @@ export default function AboutUsPage() {
                         </Link>
                         <Link
                             to="/signup"
-                            className="text-sm font-semibold text-primary hover:underline hover:underline-offset-4"
+                            className="text-sm font-semibold text-primary-text hover:underline hover:underline-offset-4"
                         >
                             Become a provider
                         </Link>

@@ -19,9 +19,24 @@ OUTCOME_MAP = {"verified": "verified", "review": "needs_review"}
 EVENT_TYPE = "verification.completed"
 
 
+def _webhook_configured():
+    """Verification must be enabled and the shared secret must be non-empty.
+
+    Checking only the HMAC would accept a signature keyed by an empty secret,
+    so a misconfigured deployment would let anyone forge a "verified" outcome.
+    """
+    return bool(
+        getattr(settings, "VERIFICATION_ENABLED", False)
+        and getattr(settings, "NINJA_WEBHOOK_SECRET", "")
+    )
+
+
 def _signature_ok(raw, received):
+    secret = getattr(settings, "NINJA_WEBHOOK_SECRET", "")
+    if not secret:
+        return False
     expected = "hmac-sha256=" + hmac.new(
-        settings.NINJA_WEBHOOK_SECRET.encode(), raw, hashlib.sha256
+        secret.encode(), raw, hashlib.sha256
     ).hexdigest()
     return hmac.compare_digest(expected, received or "")
 
@@ -34,6 +49,10 @@ def ninja_webhook(request):
     Plain Django view: skips DRF cookie/JWT auth and CSRF, which would reject
     Ninja's server-to-server call. The HMAC check authenticates it.
     """
+    if not _webhook_configured():
+        logger.warning("Ninja webhook rejected: verification is not configured")
+        return HttpResponse(status=404)
+
     raw = request.body  # bytes as received; signature is over these exact bytes
 
     if not _signature_ok(raw, request.headers.get("X-Ninja-Signature", "")):

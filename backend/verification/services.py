@@ -7,6 +7,7 @@ All status changes go through these functions so every change is audited and
 import logging
 
 from django.contrib.auth import get_user_model
+from django.db import transaction
 from django.utils import timezone
 
 from .models import (
@@ -57,27 +58,41 @@ def set_status(verification, to_status, attempt=None, source=VerificationAuditLo
 
 
 def manual_decision(verification, to_status, actor, reason="", attempt=None):
-    """Staff-initiated approve/reject. Locks the row so a late webhook cannot
-    override a human decision."""
+    """Staff-initiated approve/reject.
+
+    The manual-decision marker is written first in the same transaction. A
+    late webhook only updates rows whose ``manual_decision_at`` is still null,
+    so it cannot overwrite a human decision even on SQLite, where
+    ``select_for_update`` does not provide row locking.
+    """
     if to_status not in (
         ProviderVerification.Status.VERIFIED,
         ProviderVerification.Status.REJECTED,
     ):
         raise ValueError("Manual decisions can only approve or reject.")
-    set_status(
-        verification,
-        to_status,
-        attempt=attempt,
-        source=VerificationAuditLog.Source.ADMIN,
-        actor=actor,
-        reason=reason,
-    )
-    verification.manual_decision_at = timezone.now()
-    verification.manual_decision_by = actor
-    verification.manual_reason = reason
-    verification.save(update_fields=[
-        "manual_decision_at", "manual_decision_by", "manual_reason",
-    ])
+
+    now = timezone.now()
+    with transaction.atomic():
+        ProviderVerification.objects.filter(pk=verification.pk).update(
+            manual_decision_at=now,
+            manual_decision_by=actor,
+            manual_reason=reason,
+            updated_at=now,
+        )
+        locked = ProviderVerification.objects.select_for_update().get(
+            pk=verification.pk
+        )
+        set_status(
+            locked,
+            to_status,
+            attempt=attempt,
+            source=VerificationAuditLog.Source.ADMIN,
+            actor=actor,
+            reason=reason,
+        )
+
+    verification.refresh_from_db()
+    return verification
 
 
 def record_webhook_outcome(verification, attempt, outcome, score=None,
@@ -106,14 +121,32 @@ def record_webhook_outcome(verification, attempt, outcome, score=None,
         # mismatch, not_found, underage, face_mismatch, liveness_failed, unknown
         to_status = ProviderVerification.Status.NEEDS_REVIEW
 
-    verification.outcome = outcome
-    verification.score = score
-    verification.face_score = face_score
-    verification.attempts = (verification.attempts or 0) + 1
-    verification.status = to_status
+    now = timezone.now()
+    updates = {
+        "outcome": outcome,
+        "score": score,
+        "face_score": face_score,
+        "status": to_status,
+        "updated_at": now,
+    }
     if to_status == ProviderVerification.Status.VERIFIED:
-        verification.verified_at = timezone.now()
-    verification.save()
+        updates["verified_at"] = now
+
+    # Conditional update: a manual decision writes manual_decision_at first,
+    # so a webhook that loaded the row earlier updates zero rows instead of
+    # overwriting the human decision. This is the lock that SQLite can honour.
+    updated = ProviderVerification.objects.filter(
+        pk=verification.pk,
+        manual_decision_at__isnull=True,
+    ).update(**updates)
+    if not updated:
+        logger.info(
+            "Ignoring webhook for manually decided verification %s",
+            verification.id,
+        )
+        return verification
+
+    verification.refresh_from_db()
 
     attempt.outcome = outcome
     attempt.score = score

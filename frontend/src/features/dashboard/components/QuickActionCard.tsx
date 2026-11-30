@@ -15,7 +15,7 @@ export default function QuickActionCard({ to, title, description }: QuickActionC
         >
             <span className="min-w-0">
                 <span className="block font-semibold">{title}</span>
-                <span className="mt-1 block text-sm leading-6 text-base-content/60">{description}</span>
+                <span className="mt-1 block text-sm leading-6 text-muted">{description}</span>
             </span>
             <ArrowUpRight
                 className="size-4 shrink-0 text-base-content/30 transition-colors group-hover:text-secondary"

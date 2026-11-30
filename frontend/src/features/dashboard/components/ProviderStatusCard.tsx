@@ -23,7 +23,7 @@ export default function ProviderStatusCard({ listing, isPending, onToggleAvailab
             {!isVerified && <VerificationBenefits variant="callout" />}
             <div className="divide-y divide-base-300 border-y border-base-300">
                 <div className="flex flex-wrap items-center justify-between gap-3 py-4">
-                    <p className="text-sm text-base-content/60">Identity verification</p>
+                    <p className="text-sm text-muted">Identity verification</p>
                     <VerificationStatusCard />
                 </div>
 
@@ -32,7 +32,7 @@ export default function ProviderStatusCard({ listing, isPending, onToggleAvailab
                         <p className="font-medium">
                             {listing?.is_available ? "Available for enquiries" : "Not accepting enquiries"}
                         </p>
-                        <p className="mt-1 max-w-md text-sm leading-6 text-base-content/60">
+                        <p className="mt-1 max-w-md text-sm leading-6 text-muted">
                             Your explicit setting. Turn it on when you are ready to receive requests.
                         </p>
                     </div>
@@ -47,7 +47,7 @@ export default function ProviderStatusCard({ listing, isPending, onToggleAvailab
                     />
                 </div>
 
-                <p className="flex items-center gap-2 py-4 text-sm text-base-content/60">
+                <p className="flex items-center gap-2 py-4 text-sm text-muted">
                     <Clock className="size-4 shrink-0 text-base-content/35" aria-hidden="true" />
                     Last active: {formatLastSeen(listing?.last_seen ?? null)}
                 </p>

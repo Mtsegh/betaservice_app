@@ -8,6 +8,8 @@ type SearchableSelectProps = {
     value: SelectOption | null;
     onChange?: (value: SelectOption | null) => void;
     placeholder?: string;
+    /** Accessible name for the dropdown toggle button. */
+    toggleLabel?: string;
     style?: string;
     id?: string;
     errorMessage?: string;
@@ -18,6 +20,7 @@ export default function SearchableSelect({
     value,
     onChange,
     placeholder = "Select an option",
+    toggleLabel = "Show options",
     style = "",
     id,
     errorMessage,
@@ -41,7 +44,7 @@ export default function SearchableSelect({
                 <div className="relative">
                     <Search
                         size={20}
-                        className="pointer-events-none absolute left-3 top-1/2 z-10 -translate-y-1/2 text-base-content/50"
+                        className="pointer-events-none absolute left-3 top-1/2 z-10 -translate-y-1/2 text-muted"
                     />
                     <ComboboxInput
                         id={id}
@@ -49,21 +52,22 @@ export default function SearchableSelect({
                         placeholder={hasOptions ? placeholder : emptyOptionsMessage}
                         displayValue={(option: SelectOption | null) => option?.label ?? ""}
                         onChange={(event) => setQuery(event.target.value)}
-                        title={emptyOptionsMessage}
+                        title={hasOptions ? undefined : emptyOptionsMessage}
                         aria-invalid={Boolean(errorMessage)}
                         aria-describedby={errorMessage && id ? `${id}-error` : undefined}
                     />
 
                     <ComboboxButton
-                        className="absolute inset-y-0 right-0 flex items-center px-3 text-base-content/60"
-                        title={emptyOptionsMessage}
+                        className="absolute inset-y-0 right-0 flex items-center px-3 text-muted"
+                        aria-label={hasOptions ? toggleLabel : emptyOptionsMessage}
+                        title={hasOptions ? undefined : emptyOptionsMessage}
                     >
                         <ChevronDown size={18} />
                     </ComboboxButton>
 
                     <ComboboxOptions className="absolute z-20 mt-1 max-h-60 w-full overflow-auto rounded-xl border border-base-300 bg-base-100 py-1 text-sm shadow-xl focus:outline-none">
                         {filteredOptions.length === 0 && query !== "" ? (
-                            <div className="px-4 py-2.5 text-base-content/60">No results found.</div>
+                            <div className="px-4 py-2.5 text-muted">No results found.</div>
                         ) : hasOptions ? (
                             filteredOptions.map((option) => (
                                 <ComboboxOption
@@ -83,7 +87,7 @@ export default function SearchableSelect({
                                 </ComboboxOption>
                             ))
                         ) : (
-                            <div className="px-4 py-2.5 text-base-content/60">{emptyOptionsMessage}</div>
+                            <div className="px-4 py-2.5 text-muted">{emptyOptionsMessage}</div>
                         )}
                     </ComboboxOptions>
                 </div>

@@ -171,6 +171,7 @@ class StartVerificationAPITest(TestCase):
         self.assertEqual(resp.status_code, 400)
 
 
+@override_settings(VERIFICATION_ENABLED=True)
 class WebhookTest(TestCase):
     def setUp(self):
         self.user = make_user()
@@ -276,13 +277,33 @@ class WebhookTest(TestCase):
         self.assertEqual(self.verification.status, "needs_review")
 
     def test_webhook_invalid_signature(self):
-        resp = self.client.post(
-            "/api/webhooks/ninja/",
-            data=b'{"event":"verification.completed"}',
-            content_type="application/json",
-            HTTP_X_NINJA_SIGNATURE="hmac-sha256=bad",
-        )
+        with override_settings(NINJA_WEBHOOK_SECRET="test-secret"):
+            resp = self.client.post(
+                "/api/webhooks/ninja/",
+                data=b'{"event":"verification.completed"}',
+                content_type="application/json",
+                HTTP_X_NINJA_SIGNATURE="hmac-sha256=bad",
+            )
         self.assertEqual(resp.status_code, 401)
+
+    def test_webhook_rejected_when_secret_is_blank(self):
+        # A blank secret would make an empty-key HMAC signature valid.
+        with override_settings(NINJA_WEBHOOK_SECRET=""):
+            resp = self._signed_post({
+                "event": "verification.completed",
+                "event_id": "evt_blank",
+                "data": {
+                    "verification_id": "vs_123",
+                    "flow_id": "vf_flow",
+                    "customer_ref": "ref-123",
+                    "status": "completed",
+                    "outcome": "verified",
+                    "sandbox": False,
+                },
+            }, secret="")
+        self.assertEqual(resp.status_code, 404)
+        self.verification.refresh_from_db()
+        self.assertEqual(self.verification.status, "pending")
 
     def test_webhook_wrong_environment_ignored(self):
         with override_settings(
@@ -442,6 +463,43 @@ class ServicesTest(TestCase):
         self.verification.refresh_from_db()
         self.assertEqual(self.verification.status, "verified")
         self.assertEqual(self.verification.outcome, "")
+
+    def test_late_webhook_cannot_overwrite_manual_rejection(self):
+        # Simulate a webhook that loaded the row before the human decision.
+        stale = ProviderVerification.objects.get(pk=self.verification.pk)
+        manual_decision(
+            self.verification,
+            ProviderVerification.Status.REJECTED,
+            self.user,
+            reason="Rejected",
+        )
+        attempt = VerificationAttempt.objects.create(
+            verification=self.verification,
+            customer_ref="ref-late-reject",
+            ninja_session_id="vs_late_reject",
+            status=VerificationAttempt.AttemptStatus.PENDING,
+        )
+        record_webhook_outcome(
+            stale, attempt, "verified", score=0.99, face_score=99.0
+        )
+        stale.refresh_from_db()
+        self.assertEqual(stale.status, "rejected")
+        self.assertEqual(stale.outcome, "")
+        self.assertIsNotNone(stale.manual_decision_at)
+
+    def test_webhook_does_not_count_a_second_attempt(self):
+        self.verification.attempts = 1
+        self.verification.status = ProviderVerification.Status.PENDING
+        self.verification.save(update_fields=["attempts", "status"])
+        attempt = VerificationAttempt.objects.create(
+            verification=self.verification,
+            customer_ref="ref-count",
+            ninja_session_id="vs_count",
+            status=VerificationAttempt.AttemptStatus.PENDING,
+        )
+        record_webhook_outcome(self.verification, attempt, "verified")
+        self.verification.refresh_from_db()
+        self.assertEqual(self.verification.attempts, 1)
 
 
 @override_settings(VERIFICATION_ENABLED=False)

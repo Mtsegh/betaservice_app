@@ -22,7 +22,7 @@ export default function ErrorState({
                 <AlertTriangle className="size-4 shrink-0 text-error" aria-hidden="true" />
                 {title}
             </h2>
-            <p className="mt-2 max-w-sm text-sm leading-6 text-base-content/60">{description}</p>
+            <p className="mt-2 max-w-sm text-sm leading-6 text-muted">{description}</p>
             {onRetry && (
                 <button type="button" className="btn btn-outline btn-sm mt-4" onClick={onRetry}>
                     Try again

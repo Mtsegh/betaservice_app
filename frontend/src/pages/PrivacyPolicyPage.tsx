@@ -144,7 +144,7 @@ const SECTIONS: LegalSectionData[] = [
                 Questions about this policy can be sent to{" "}
                 <a
                     href={`mailto:${siteConfig.supportEmail}`}
-                    className="font-medium text-primary underline underline-offset-4 hover:text-accent"
+                    className="font-medium text-primary-text underline underline-offset-4 hover:text-accent"
                 >
                     {siteConfig.supportEmail}
                 </a>

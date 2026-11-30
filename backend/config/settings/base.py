@@ -285,8 +285,27 @@ CLOUDINARY = {
     "secure": True,
 }
 CLOUDINARY_FOLDER = env("CLOUDINARY_FOLDER", default="")
+
+
+def _cloudinary_value_configured(value):
+    """Treat empty and angle-bracket placeholder values as not configured.
+
+    The example file documents ``cloudinary://<API_KEY>:<API_SECRET>@<CLOUD_NAME>``.
+    A plain non-empty check would accept that placeholder as a real credential
+    and let production boot with uploads that cannot work.
+    """
+    text = str(value or "").strip()
+    return bool(text) and "<" not in text and ">" not in text
+
+
 # The SDK reads settings.CLOUDINARY first, then CLOUDINARY_URL from the
 # environment (already loaded from .env by environ.Env above).
-CLOUDINARY_ENABLED = bool(CLOUDINARY_URL or all(CLOUDINARY.values()))
+CLOUDINARY_ENABLED = bool(
+    _cloudinary_value_configured(CLOUDINARY_URL)
+    or all(
+        _cloudinary_value_configured(CLOUDINARY[name])
+        for name in ("cloud_name", "api_key", "api_secret")
+    )
+)
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

@@ -1,13 +1,17 @@
 """Production settings. Selected via DJANGO_ENV=prod."""
 
-from django.conf import settings
-
 from .base import *  # noqa: F401,F403
 from .base import (
     ANYMAIL,
+    CLOUDINARY_ENABLED,
     DEFAULT_FROM_EMAIL,
+    NINJA_ENABLED,
+    NINJA_KYC_FLOW_ID,
+    NINJA_SECRET_KEY,
+    NINJA_WEBHOOK_SECRET,
     REST_FRAMEWORK,
     SITE_URL,
+    VERIFICATION_ENABLED,
     env,
     env_list,
 )
@@ -34,7 +38,11 @@ REST_FRAMEWORK = {
         "rest_framework.throttling.AnonRateThrottle",
         "rest_framework.throttling.UserRateThrottle",
     ],
+    # Extend the base rates so per-view scopes such as "verification_start"
+    # survive the production override. DRF raises ImproperlyConfigured when a
+    # ScopedRateThrottle scope is missing from this dict.
     "DEFAULT_THROTTLE_RATES": {
+        **REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"],
         "anon": env("DJANGO_THROTTLE_ANON", default="60/min"),
         "user": env("DJANGO_THROTTLE_USER", default="240/min"),
         "auth": env("DJANGO_THROTTLE_AUTH", default="10/min"),
@@ -61,24 +69,32 @@ if SITE_URL.startswith(("http://localhost", "http://127.0.0.1")):
     )
 
 # Ninja live-mode must be fully configured before boot.
-if getattr(settings, "NINJA_ENABLED", False):
-    _ninja_required = [
-        "NINJA_SECRET_KEY",
-        "NINJA_KYC_FLOW_ID",
-        "NINJA_WEBHOOK_SECRET",
-    ]
+if NINJA_ENABLED:
+    _ninja_required = {
+        "NINJA_SECRET_KEY": NINJA_SECRET_KEY,
+        "NINJA_KYC_FLOW_ID": NINJA_KYC_FLOW_ID,
+        "NINJA_WEBHOOK_SECRET": NINJA_WEBHOOK_SECRET,
+    }
     _ninja_missing = [
-        name for name in _ninja_required
-        if not getattr(settings, name, None)
+        name for name, value in _ninja_required.items() if not value
     ]
     if _ninja_missing:
         raise RuntimeError(
             "Ninja live mode requires: " + ", ".join(_ninja_missing)
         )
 
+# The webhook is routed even when live mode is off, so its shared secret is
+# validated independently. Without it a forged empty-key signature would be
+# accepted and could grant an unearned verification badge.
+if VERIFICATION_ENABLED and not NINJA_WEBHOOK_SECRET:
+    raise RuntimeError(
+        "VERIFICATION_ENABLED requires NINJA_WEBHOOK_SECRET so webhook "
+        "signatures can be verified."
+    )
+
 # Cloudinary must be configured in production because provider profile photos
 # are uploaded directly to Cloudinary and there is no local fallback.
-if not getattr(settings, "CLOUDINARY_ENABLED", False):
+if not CLOUDINARY_ENABLED:
     raise RuntimeError(
         "Cloudinary credentials must be set in production (CLOUDINARY_URL, "
         "or CLOUDINARY_CLOUD_NAME / CLOUDINARY_API_KEY / CLOUDINARY_API_SECRET)."

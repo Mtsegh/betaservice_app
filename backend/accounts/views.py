@@ -1,6 +1,4 @@
-import hmac
 import logging
-import os
 
 from allauth.account.models import EmailAddress
 from dj_rest_auth.jwt_auth import get_refresh_view, unset_jwt_cookies
@@ -10,7 +8,7 @@ from django.conf import settings
 from django.contrib.auth.password_validation import validate_password
 from django.contrib.auth.tokens import default_token_generator
 from django.core.exceptions import ValidationError as DjangoValidationError
-from django.http import Http404, JsonResponse
+from django.http import JsonResponse
 from django.utils.http import urlsafe_base64_decode
 from django.views.decorators.csrf import ensure_csrf_cookie
 from rest_framework import status, views
@@ -22,7 +20,7 @@ from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
 
 from .authentication import SafeCookieTokenRefreshSerializer
-from .emails import send_email_verification, send_password_reset, send_test_email
+from .emails import send_email_verification, send_password_reset
 from .serializers import (
     ChangePassSerializer,
     LoginSerializer,
@@ -280,43 +278,3 @@ class ResendVerificationAPIView(views.APIView):
             {'detail': 'If that account still needs verification, we have sent a new link.'},
             status=status.HTTP_200_OK,
         )
-
-def _email_test_allowed(request) -> bool:
-    """Allow the probe in local development, or with the shared token."""
-    if settings.DEBUG:
-        return True
-    token = os.getenv("DJANGO_EMAIL_TEST_TOKEN", "")
-    supplied = request.GET.get("token", "")
-    return bool(token) and hmac.compare_digest(token, supplied)
-
-
-def test_view(request):
-    """Send one message through the configured backend to check delivery.
-
-    Temporary: reachable when DEBUG is on, or with DJANGO_EMAIL_TEST_TOKEN when
-    it is not. Delete this view and its URL once Brevo delivery is confirmed.
-    """
-    if not _email_test_allowed(request):
-        raise Http404
-
-    to_email = (request.GET.get("to") or "").strip()
-    if "@" not in to_email:
-        return JsonResponse(
-            {"detail": "Pass ?to=you@example.com to choose the recipient."},
-            status=400,
-        )
-
-    result = send_test_email(to_email)
-    payload = {
-        "sent": result.sent,
-        "to": result.to,
-        "from_email": settings.DEFAULT_FROM_EMAIL,
-        "backend": settings.EMAIL_BACKEND,
-        "brevo_key_configured": bool(
-            getattr(settings, "ANYMAIL", {}).get("BREVO_API_KEY")
-        ),
-    }
-    if result.error:
-        # The provider's own message, e.g. a rejected sender or a bad key.
-        payload["error"] = result.error
-    return JsonResponse(payload, status=200 if result.sent else 502)

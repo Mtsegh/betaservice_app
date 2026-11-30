@@ -27,10 +27,10 @@ export default function ReviewList({ reviews }: { reviews: PublicReview[] }) {
                         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                             <p className="font-semibold">{review.reviewer_name}</p>
                             {review.is_mine ? (
-                                <span className="text-xs font-medium text-primary">Your review</span>
+                                <span className="text-xs font-medium text-primary-text">Your review</span>
                             ) : null}
                         </div>
-                        <p className="text-xs text-base-content/50">{formatReviewDate(review.created_at)}</p>
+                        <p className="text-xs text-muted">{formatReviewDate(review.created_at)}</p>
                     </div>
 
                     <p className="mt-1.5 flex items-center gap-2" aria-label={`${review.rating} out of 5 stars`}>
@@ -44,7 +44,7 @@ export default function ReviewList({ reviews }: { reviews: PublicReview[] }) {
                                 />
                             ))}
                         </span>
-                        <span className="text-xs text-base-content/50">{review.rating}/5</span>
+                        <span className="text-xs text-muted">{review.rating}/5</span>
                     </p>
 
                     {review.comment ? (

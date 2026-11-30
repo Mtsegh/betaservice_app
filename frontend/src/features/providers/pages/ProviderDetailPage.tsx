@@ -10,7 +10,6 @@ import EmptyState from "@/components/ui/EmptyState";
 import RatingDisplay from "@/components/ui/RatingDisplay";
 import StatusBadge from "@/components/ui/StatusBadge";
 import ContactCard from "../components/ContactCard";
-import { VERIFICATION_ENABLED } from "@/lib/verification";
 
 function getInitials(name: string): string {
     const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -43,7 +42,7 @@ function ProviderNotFound() {
 
 function SectionLabel({ children }: { children: ReactNode }) {
     return (
-        <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-base-content/50">{children}</h2>
+        <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">{children}</h2>
     );
 }
 
@@ -117,7 +116,7 @@ export default function ProviderDetailPage() {
             <div className="mx-auto w-full max-w-7xl px-5 py-10 sm:px-8 lg:px-12 lg:py-14">
                 <Link
                     to="/providers"
-                    className="inline-flex items-center gap-1.5 rounded-sm text-sm font-semibold text-base-content/60 hover:text-base-content focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                    className="inline-flex items-center gap-1.5 rounded-sm text-sm font-semibold text-muted hover:text-base-content focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                 >
                     <ArrowLeft className="size-4" aria-hidden="true" />
                     Back to search
@@ -142,7 +141,7 @@ export default function ProviderDetailPage() {
                     </div>
 
                     <div className="min-w-0">
-                        <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-base-content/50">
+                        <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-muted">
                             <span className="h-px w-6 shrink-0 bg-secondary" aria-hidden="true" />
                             Service provider
                         </p>
@@ -152,31 +151,27 @@ export default function ProviderDetailPage() {
                                 {provider.name}
                             </h1>
                             {provider.is_sponsored ? (
-                                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-base-content/45">
+                                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
                                     Sponsored
                                 </span>
                             ) : null}
                         </div>
 
                         <div className="mt-4 flex flex-wrap items-center gap-2">
-                            {VERIFICATION_ENABLED && (
-                                <>
-                                    {provider.verified ? (
-                                        <StatusBadge
-                                            tone="success"
-                                            icon={<BadgeCheck className="size-3.5" aria-hidden="true" />}
-                                        >
-                                            Verified
-                                        </StatusBadge>
-                                    ) : (
-                                        <StatusBadge
-                                            tone="neutral"
-                                            icon={<ShieldAlert className="size-3.5" aria-hidden="true" />}
-                                        >
-                                            Unverified
-                                        </StatusBadge>
-                                    )}
-                                </>
+                            {provider.verified ? (
+                                <StatusBadge
+                                    tone="success"
+                                    icon={<BadgeCheck className="size-3.5" aria-hidden="true" />}
+                                >
+                                    Verified
+                                </StatusBadge>
+                            ) : (
+                                <StatusBadge
+                                    tone="neutral"
+                                    icon={<ShieldAlert className="size-3.5" aria-hidden="true" />}
+                                >
+                                    Unverified
+                                </StatusBadge>
                             )}
 
                             {provider.is_available ? (
@@ -191,7 +186,7 @@ export default function ProviderDetailPage() {
                         </div>
 
                         {locationLabel ? (
-                            <p className="mt-4 flex items-center gap-2 text-sm text-base-content/60">
+                            <p className="mt-4 flex items-center gap-2 text-sm text-muted">
                                 <MapPin className="size-4 shrink-0 text-base-content/35" aria-hidden="true" />
                                 {locationLabel}
                             </p>
@@ -226,7 +221,7 @@ export default function ProviderDetailPage() {
                                     ))}
                                 </ul>
                             ) : (
-                                <p className="mt-4 text-sm text-base-content/60">
+                                <p className="mt-4 text-sm text-muted">
                                     This provider has not listed any services yet.
                                 </p>
                             )}
@@ -236,7 +231,7 @@ export default function ProviderDetailPage() {
                             <div className="flex items-baseline justify-between gap-4">
                                 <SectionLabel>Reviews</SectionLabel>
                                 {provider.stats.total_reviews > 0 ? (
-                                    <p className="text-xs text-base-content/50">
+                                    <p className="text-xs text-muted">
                                         {provider.stats.total_reviews}{" "}
                                         {provider.stats.total_reviews === 1 ? "review" : "reviews"}
                                     </p>
@@ -248,7 +243,7 @@ export default function ProviderDetailPage() {
                             </div>
 
                             {isOwnListing ? (
-                                <p className="mt-8 border-t border-base-300 pt-6 text-sm text-base-content/60">
+                                <p className="mt-8 border-t border-base-300 pt-6 text-sm text-muted">
                                     You can&apos;t review your own provider listing.
                                 </p>
                             ) : isSignedIn ? (

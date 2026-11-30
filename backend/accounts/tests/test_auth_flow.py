@@ -189,3 +189,84 @@ class AccountsAPITestCase(TestCase):
         resp2 = self.client.get("/api/auth/user/")
         self.assertEqual(resp2.status_code, 200)
         self.assertEqual(resp2.data.get("email"), self.user.email)
+
+
+class CookieAuthFlowTestCase(TestCase):
+    """Exercise the cookie + CSRF path the frontend actually uses.
+
+    The other tests authenticate with a Bearer header, which skips cookie
+    issuance, CSRF enforcement and refresh rotation entirely.
+    """
+
+    def setUp(self):
+        # The default Django test client disables CSRF, which would make the
+        # cookie path look safer than it is.
+        self.client = APIClient(enforce_csrf_checks=True)
+        cache.clear()
+        self.user = User.objects.create(
+            email="cookie@example.com", first_name="Cookie", last_name="User"
+        )
+        self.user.set_password("strong-pass-123")
+        self.user.save()
+
+    def _csrf_token(self):
+        self.client.get("/api/auth/csrf/")
+        return self.client.cookies["csrftoken"].value
+
+    def _login_with_cookies(self):
+        csrf = self._csrf_token()
+        resp = self.client.post(
+            "/api/auth/login/",
+            {"email": self.user.email, "password": "strong-pass-123"},
+            format="json",
+            HTTP_X_CSRFTOKEN=csrf,
+        )
+        self.assertEqual(resp.status_code, 200)
+        return csrf, resp
+
+    def test_cookie_login_authenticates_and_enforces_csrf(self):
+        csrf, login = self._login_with_cookies()
+
+        self.assertIn("access", login.cookies)
+        self.assertIn("refresh", login.cookies)
+        self.assertTrue(login.cookies["access"]["httponly"])
+        self.assertTrue(login.cookies["refresh"]["httponly"])
+
+        # Safe reads work with the cookie alone.
+        resp = self.client.get("/api/auth/user/")
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.data["email"], self.user.email)
+
+        # Unsafe methods require the CSRF header that the frontend sends.
+        payload = {
+            "old_password": "strong-pass-123",
+            "new_password": "even-stronger-123",
+        }
+        blocked = self.client.post(
+            "/api/auth/change-password/", payload, format="json"
+        )
+        self.assertEqual(blocked.status_code, 403)
+
+        allowed = self.client.post(
+            "/api/auth/change-password/",
+            payload,
+            format="json",
+            HTTP_X_CSRFTOKEN=csrf,
+        )
+        self.assertEqual(allowed.status_code, 200)
+
+    def test_cookie_refresh_rotates_tokens_and_keeps_session(self):
+        csrf, _login = self._login_with_cookies()
+        old_refresh = self.client.cookies["refresh"].value
+
+        refresh = self.client.post("/api/auth/token/refresh/")
+        self.assertEqual(refresh.status_code, 200)
+        self.assertIn("access", refresh.cookies)
+        self.assertIn("refresh", refresh.cookies)
+        self.assertNotEqual(refresh.cookies["refresh"].value, old_refresh)
+        self.assertTrue(refresh.cookies["access"]["httponly"])
+        self.assertTrue(refresh.cookies["refresh"]["httponly"])
+
+        resp = self.client.get("/api/auth/user/", HTTP_X_CSRFTOKEN=csrf)
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.data["email"], self.user.email)

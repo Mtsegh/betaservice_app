@@ -9,7 +9,7 @@ export type BadgeTone = "success" | "warning" | "neutral" | "primary";
 const TONE_CLASS: Record<BadgeTone, string> = {
     success: "bg-primary/10 ring-primary/15 [&>svg]:text-primary",
     warning: "bg-warning/10 ring-warning/20 [&>svg]:text-warning",
-    neutral: "bg-base-200 ring-base-300 [&>svg]:text-base-content/50",
+    neutral: "bg-base-200 ring-base-300 [&>svg]:text-muted",
     primary: "bg-secondary/10 ring-secondary/20 [&>svg]:text-secondary",
 };
 

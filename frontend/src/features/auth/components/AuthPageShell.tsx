@@ -33,7 +33,7 @@ export default function AuthPageShell({
       <div className="mx-auto grid w-full max-w-7xl lg:min-h-[42rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)]">
         <div className="flex items-start justify-center px-5 py-14 sm:px-8 lg:items-center lg:py-20 lg:pr-16">
           <div className="w-full max-w-md">
-            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-base-content/50">
+            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-muted">
               <span className="h-px w-6 shrink-0 bg-secondary" aria-hidden="true" />
               {eyebrow}
             </p>
@@ -47,7 +47,7 @@ export default function AuthPageShell({
             <div className="mt-8">{children}</div>
 
             {footer ? (
-              <div className="mt-8 border-t border-base-300 pt-6 text-sm text-base-content/60">{footer}</div>
+              <div className="mt-8 border-t border-base-300 pt-6 text-sm text-muted">{footer}</div>
             ) : null}
           </div>
         </div>

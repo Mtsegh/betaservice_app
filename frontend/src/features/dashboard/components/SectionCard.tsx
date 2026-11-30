@@ -21,7 +21,7 @@ export default function SectionCard({ title, description, action, children, clas
                     <div>
                         {title && <h2 className="text-lg font-semibold tracking-tight">{title}</h2>}
                         {description && (
-                            <p className="mt-1 max-w-xl text-sm leading-6 text-base-content/60">{description}</p>
+                            <p className="mt-1 max-w-xl text-sm leading-6 text-muted">{description}</p>
                         )}
                     </div>
                     {action}

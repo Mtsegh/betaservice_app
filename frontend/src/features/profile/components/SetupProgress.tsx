@@ -19,7 +19,7 @@ export default function SetupProgress({ steps, current, onStepClick }: SetupProg
                 const isActive = index === current;
                 const isClickable = isDone && Boolean(onStepClick);
                 const rule = isActive ? "border-secondary" : isDone ? "border-primary" : "border-base-300";
-                const number = isActive ? "text-secondary" : isDone ? "text-primary" : "text-base-content/40";
+                const number = isActive ? "text-secondary-text" : isDone ? "text-primary-text" : "text-muted";
 
                 return (
                     <li key={step.key} className="flex-1">
@@ -38,7 +38,7 @@ export default function SetupProgress({ steps, current, onStepClick }: SetupProg
                             </span>
                             <span
                                 className={`mt-1.5 block text-xs leading-5 ${
-                                    isActive ? "text-base-content" : "text-base-content/50"
+                                    isActive ? "text-base-content" : "text-muted"
                                 }`}
                             >
                                 {step.label}

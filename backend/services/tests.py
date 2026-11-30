@@ -42,8 +42,14 @@ class ServicesAPITestCase(TestCase):
         self.assertIn("Plumbing", names)
         self.assertNotIn("Secret Service", names)
 
-    def test_all_list_is_public_and_includes_unverified(self):
-        # IsUserAdminOrStaff allows safe methods for everyone.
+    def test_all_list_requires_staff(self):
+        anonymous = self.client.get("/api/services/all/")
+        self.assertIn(anonymous.status_code, (401, 403))
+
+        staff = User.objects.create_user(
+            email="curator@example.com", password="strong-pass-123", is_staff=True
+        )
+        self.auth(staff)
         resp = self.client.get("/api/services/all/")
         self.assertEqual(resp.status_code, 200)
         names = self._result_names(resp)

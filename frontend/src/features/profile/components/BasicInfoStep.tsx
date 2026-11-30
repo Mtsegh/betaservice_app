@@ -113,7 +113,7 @@ export default function BasicInfoStep({
             <div>
                 <label htmlFor="bio" className="flex items-baseline justify-between gap-3 text-sm font-medium">
                     <span>Short bio</span>
-                    <span className="text-xs font-normal tabular-nums text-base-content/45">
+                    <span className="text-xs font-normal tabular-nums text-muted">
                         {bio.length}/{BIO_MAX_LENGTH}
                     </span>
                 </label>
@@ -130,7 +130,7 @@ export default function BasicInfoStep({
             <div>
                 <label htmlFor="birth_date" className="flex items-baseline justify-between gap-3 text-sm font-medium">
                     <span>Date of birth</span>
-                    <span className="text-xs font-normal text-base-content/45">Optional</span>
+                    <span className="text-xs font-normal text-muted">Optional</span>
                 </label>
                 <div className="relative mt-2">
                     <input
@@ -147,7 +147,7 @@ export default function BasicInfoStep({
                         onBlur={() => setBirthDateTouched(true)}
                     />
                     <div className="absolute inset-y-0 right-0 z-20 pr-3 flex items-center pointer-events-none">
-                        <Calendar1 aria-hidden="true" className="size-5 text-base-content/60" />
+                        <Calendar1 aria-hidden="true" className="size-5 text-muted" />
                     </div>
                 </div>
                 {birthDateError && (

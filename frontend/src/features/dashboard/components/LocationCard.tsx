@@ -15,7 +15,7 @@ export default function LocationCard({ address, locationLabel }: LocationCardPro
             title="Your living address"
             description="Providers use this location to match you with nearby services."
             action={
-                <Link to="/profile" className="text-sm font-semibold text-primary hover:underline hover:underline-offset-4">
+                <Link to="/profile" className="text-sm font-semibold text-primary-text hover:underline hover:underline-offset-4">
                     Edit address
                 </Link>
             }
@@ -26,7 +26,7 @@ export default function LocationCard({ address, locationLabel }: LocationCardPro
                     <address className="text-sm not-italic leading-7">
                         <p className="font-medium">{address.street_address}</p>
                         {address.apartment_address && <p>{address.apartment_address}</p>}
-                        {locationLabel && <p className="text-base-content/60">{locationLabel}</p>}
+                        {locationLabel && <p className="text-muted">{locationLabel}</p>}
                     </address>
                 </div>
             ) : (

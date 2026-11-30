@@ -42,13 +42,13 @@ export default function InputField({
                     required={required}
                 />
                 <div className="absolute inset-y-0 left-0 z-20 pl-3 flex items-center pointer-events-none">
-                    <Icon className="size-5 text-base-content/40" />
+                    <Icon className="size-5 text-muted" />
                 </div>
                 {showPasswordToggle && onTogglePassword && (
                     <button
                         type="button"
                         onClick={onTogglePassword}
-                        className="absolute inset-y-0 right-0 z-20 flex items-center pr-3 text-base-content/40 hover:text-base-content"
+                        className="absolute inset-y-0 right-0 z-20 flex items-center pr-3 text-muted hover:text-base-content"
                         aria-label={props.type === "password" ? "Show password" : "Hide password"}
                     >
                         {props.type === "password" ? <Eye className="size-5" /> : <EyeOff className="size-5" />}

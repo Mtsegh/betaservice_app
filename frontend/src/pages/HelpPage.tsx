@@ -64,7 +64,7 @@ export default function HelpPage() {
                             <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
                                 <span className="font-semibold">{faq.question}</span>
                                 <Plus
-                                    className="size-4 shrink-0 text-base-content/40 transition-transform group-open:rotate-45"
+                                    className="size-4 shrink-0 text-muted transition-transform group-open:rotate-45"
                                     aria-hidden="true"
                                 />
                             </summary>
@@ -86,7 +86,7 @@ export default function HelpPage() {
                         </Link>
                         <a
                             href={`mailto:${siteConfig.supportEmail}`}
-                            className="text-sm font-semibold text-primary hover:underline hover:underline-offset-4"
+                            className="text-sm font-semibold text-primary-text hover:underline hover:underline-offset-4"
                         >
                             Email us
                         </a>

@@ -53,11 +53,12 @@ class IsUserAddressOwner(BasePermission):
         return obj.user == request.user or request.user.is_staff
 
 class IsUserAdminOrStaff(BasePermission):
-    """
-    Check if user is admin or staff, if not allow read only
+    """Allow only authenticated staff.
+
+    This guards staff-only collections such as the unfiltered service list.
+    Public read-only access belongs on the separate public list endpoint, not
+    here, so every method requires staff membership.
     """
 
     def has_permission(self, request, view):
-        if request.method in SAFE_METHODS:
-            return True
-        return request.user.is_staff
+        return bool(request.user and request.user.is_staff)

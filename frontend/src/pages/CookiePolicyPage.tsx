@@ -40,7 +40,7 @@ const SECTIONS: LegalSectionData[] = [
                 <table className="w-full text-left">
                     <caption className="sr-only">Cookies set by Betaservice</caption>
                     <thead>
-                        <tr className="border-b border-base-300 text-xs font-semibold uppercase tracking-[0.12em] text-base-content/45">
+                        <tr className="border-b border-base-300 text-xs font-semibold uppercase tracking-[0.12em] text-muted">
                             <th scope="col" className="py-3 pr-4">
                                 Cookie
                             </th>
@@ -106,7 +106,7 @@ const SECTIONS: LegalSectionData[] = [
                 Questions about cookies can be sent to{" "}
                 <a
                     href={`mailto:${siteConfig.supportEmail}`}
-                    className="font-medium text-primary underline underline-offset-4 hover:text-accent"
+                    className="font-medium text-primary-text underline underline-offset-4 hover:text-accent"
                 >
                     {siteConfig.supportEmail}
                 </a>

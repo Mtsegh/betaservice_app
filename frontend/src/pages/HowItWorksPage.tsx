@@ -43,7 +43,7 @@ function StepIndex({ steps }: { steps: Step[] }) {
         <ol className="mt-10 grid gap-x-12 gap-y-10 sm:grid-cols-3">
             {steps.map((step, index) => (
                 <li key={step.title} className="border-t border-base-300 pt-5">
-                    <span className="text-sm font-semibold tabular-nums text-secondary">
+                    <span className="text-sm font-semibold tabular-nums text-secondary-text">
                         {String(index + 1).padStart(2, "0")}
                     </span>
                     <h3 className="mt-3 text-lg font-semibold tracking-tight">{step.title}</h3>
@@ -99,7 +99,7 @@ export default function HowItWorksPage() {
                         </Link>
                         <Link
                             to="/signup"
-                            className="text-sm font-semibold text-primary hover:underline hover:underline-offset-4"
+                            className="text-sm font-semibold text-primary-text hover:underline hover:underline-offset-4"
                         >
                             Join as a provider
                         </Link>

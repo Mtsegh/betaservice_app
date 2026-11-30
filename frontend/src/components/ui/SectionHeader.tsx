@@ -43,7 +43,7 @@ export default function SectionHeader({
                     <p
                         className={`flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] ${
                             centered ? "justify-center" : ""
-                        } ${inverse ? "text-white/60" : "text-base-content/50"}`}
+                        } ${inverse ? "text-white/60" : "text-muted"}`}
                     >
                         <span className="h-px w-6 shrink-0 bg-secondary" aria-hidden="true" />
                         {eyebrow}

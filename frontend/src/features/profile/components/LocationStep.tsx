@@ -76,7 +76,7 @@ export default function LocationStep({
 
     return (
         <form onSubmit={handleSubmit} noValidate className="space-y-5">
-            <p className="flex items-center gap-2 border-l-2 border-base-300 py-1 pl-4 text-sm leading-6 text-base-content/60">
+            <p className="flex items-center gap-2 border-l-2 border-base-300 py-1 pl-4 text-sm leading-6 text-muted">
                 <MapPin className="size-4 shrink-0 text-primary" aria-hidden="true" />
                 This is your living address. Providers use it to find work near you.
             </p>
@@ -158,7 +158,7 @@ export default function LocationStep({
             <div>
                 <label htmlFor="apartment_address" className="flex items-baseline justify-between gap-3 text-sm font-medium">
                     <span>Apartment / suite</span>
-                    <span className="text-xs font-normal text-base-content/45">Optional</span>
+                    <span className="text-xs font-normal text-muted">Optional</span>
                 </label>
                 <input
                     id="apartment_address"

@@ -28,7 +28,7 @@ export default function VerificationReturnPage() {
                 <div className="text-center">
                     <Loader2 className="size-6 animate-spin mx-auto mb-4 text-primary" />
                     <h2 className="text-lg font-medium">Checking your result...</h2>
-                    <p className="text-sm text-base-content/60">
+                    <p className="text-sm text-muted">
                         Please wait while we confirm your verification.
                     </p>
                 </div>

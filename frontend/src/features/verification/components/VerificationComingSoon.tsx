@@ -11,7 +11,7 @@ export default function VerificationComingSoon() {
             <div className="text-center">
                 <Clock className="size-10 mx-auto mb-4 text-base-content/20" aria-hidden="true" />
                 <h1 className="text-2xl font-bold">Identity verification</h1>
-                <p className="mt-2 text-lg text-base-content/60">
+                <p className="mt-2 text-lg text-muted">
                     Coming soon
                 </p>
                 <p className="mt-4 text-sm text-base-content/70">

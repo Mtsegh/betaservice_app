@@ -43,7 +43,7 @@ export default function ContactPage() {
                     <ul className="border-t border-base-300">
                         {CHANNELS.map((channel) => (
                             <li key={channel.label} className="border-b border-base-300 py-6">
-                                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-base-content/45">
+                                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
                                     {channel.label}
                                 </p>
                                 <a
@@ -56,7 +56,7 @@ export default function ContactPage() {
                                         aria-hidden="true"
                                     />
                                 </a>
-                                <p className="mt-2 max-w-md text-sm leading-6 text-base-content/60">
+                                <p className="mt-2 max-w-md text-sm leading-6 text-muted">
                                     {channel.description}
                                 </p>
                             </li>
@@ -75,7 +75,7 @@ export default function ContactPage() {
                         </p>
                         <Link
                             to="/help"
-                            className="mt-5 inline-block text-sm font-semibold text-primary hover:underline hover:underline-offset-4"
+                            className="mt-5 inline-block text-sm font-semibold text-primary-text hover:underline hover:underline-offset-4"
                         >
                             Read the help centre
                         </Link>

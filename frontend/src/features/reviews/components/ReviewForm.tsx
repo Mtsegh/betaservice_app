@@ -38,7 +38,7 @@ export default function ReviewForm({ providerId, initialReview = null }: ReviewF
     return (
         <form onSubmit={handleSubmit} noValidate className="mt-8 border-t border-base-300 pt-8">
             <h3 className="font-semibold">{isEditing ? "Update your review" : "Leave a review"}</h3>
-            <p className="mt-1 text-sm text-base-content/60">
+            <p className="mt-1 text-sm text-muted">
                 Share how this provider worked out. You can change your review later.
             </p>
 
@@ -85,7 +85,7 @@ export default function ReviewForm({ providerId, initialReview = null }: ReviewF
                     }}
                     placeholder="What was the experience like?"
                 />
-                <p className="mt-1 text-right text-xs text-base-content/60">{comment.length}/500</p>
+                <p className="mt-1 text-right text-xs text-muted">{comment.length}/500</p>
             </div>
 
             {apiError?.message ? (

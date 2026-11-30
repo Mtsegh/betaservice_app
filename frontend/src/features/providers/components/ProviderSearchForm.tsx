@@ -84,6 +84,7 @@ export default function ProviderSearchForm({ initial, onSearch }: ProviderSearch
                     value={service}
                     onChange={(option) => setServiceChoice(option ? String(option.value) : null)}
                     placeholder={isServicesPending ? "Loading services..." : "Select a service"}
+                    toggleLabel="Show service options"
                     style="h-12"
                 />
             </div>
@@ -102,6 +103,7 @@ export default function ProviderSearchForm({ initial, onSearch }: ProviderSearch
                         setTownChoice(null);
                     }}
                     placeholder={isStatesPending ? "Loading states..." : "Select your state"}
+                    toggleLabel="Show state options"
                     style="h-12"
                 />
             </div>
@@ -110,7 +112,7 @@ export default function ProviderSearchForm({ initial, onSearch }: ProviderSearch
                 <div>
                     <label className="mb-2 flex items-baseline justify-between gap-2 text-sm font-medium" htmlFor="provider-lga">
                         <span>Local government</span>
-                        <span className="text-xs font-normal text-base-content/45">Optional</span>
+                        <span className="text-xs font-normal text-muted">Optional</span>
                     </label>
                     <SearchableSelect
                         id="provider-lga"
@@ -121,6 +123,7 @@ export default function ProviderSearchForm({ initial, onSearch }: ProviderSearch
                             setTownChoice(null);
                         }}
                         placeholder="Select your LGA"
+                        toggleLabel="Show local government options"
                         style="h-12"
                     />
                 </div>
@@ -130,7 +133,7 @@ export default function ProviderSearchForm({ initial, onSearch }: ProviderSearch
                 <div>
                     <label className="mb-2 flex items-baseline justify-between gap-2 text-sm font-medium" htmlFor="provider-town">
                         <span>Town</span>
-                        <span className="text-xs font-normal text-base-content/45">Optional</span>
+                        <span className="text-xs font-normal text-muted">Optional</span>
                     </label>
                     <SearchableSelect
                         id="provider-town"
@@ -138,6 +141,7 @@ export default function ProviderSearchForm({ initial, onSearch }: ProviderSearch
                         value={townOption}
                         onChange={(option) => setTownChoice(option ? String(option.value) : null)}
                         placeholder="Select your town"
+                        toggleLabel="Show town options"
                         style="h-12"
                     />
                 </div>

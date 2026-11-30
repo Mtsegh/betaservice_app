@@ -18,7 +18,7 @@ export default function VerificationBenefits({ variant = "callout" }: Verificati
                     </div>
                     <div>
                         <h3 className="text-sm font-semibold tracking-tight">Coming soon</h3>
-                        <p className="mt-1 text-xs text-base-content/60 leading-relaxed">
+                        <p className="mt-1 text-xs text-muted leading-relaxed">
                             Identity verification will be available soon. Check
                             back later to verify your identity with NIN and a
                             selfie.
@@ -44,7 +44,7 @@ export default function VerificationBenefits({ variant = "callout" }: Verificati
                 </div>
                 <div>
                     <h3 className="text-sm font-semibold tracking-tight">Get verified to get hired</h3>
-                    <p className="mt-1 text-xs text-base-content/60 leading-relaxed">
+                    <p className="mt-1 text-xs text-muted leading-relaxed">
                         Verified providers rank higher in customer search results and
                         receive more job requests. A verified badge shows on your profile.
                     </p>
@@ -66,7 +66,7 @@ export default function VerificationBenefits({ variant = "callout" }: Verificati
             </div>
             {isBanner ? (
                 <div className="flex items-end gap-3 w-full md:w-auto">
-                    <p className="text-xs text-base-content/50">
+                    <p className="text-xs text-muted">
                         Takes about 2 minutes. You need your NIN and a selfie. We never
                         see or store your NIN.
                     </p>
@@ -75,7 +75,7 @@ export default function VerificationBenefits({ variant = "callout" }: Verificati
                     </Link>
                 </div>
             ) : (
-                <p className="text-xs text-base-content/50 max-w-sm">
+                <p className="text-xs text-muted max-w-sm">
                     Takes about 2 minutes. You need your NIN and a selfie. We never see
                     or store your NIN.
                 </p>

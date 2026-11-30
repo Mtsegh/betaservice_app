@@ -60,6 +60,19 @@
   --noise: 0;
 }
 
+/*
+ * Text-safe variants of the brand colours.
+ *
+ * The bright fills above stay on controls and decorative marks. Copy uses
+ * these darker values so orange, green and muted supporting text clear WCAG
+ * AA (4.5:1) on white and on the muted base-200 band.
+ */
+@theme {
+  --color-primary-text: #15803d;   /* 5.0:1 on white */
+  --color-secondary-text: #c2410c; /* 5.2:1 on white */
+  --color-muted: #6b7280;          /* 4.8:1 on white */
+}
+
 * {
   box-sizing: border-box;
 }

@@ -6,7 +6,7 @@ function formatMemberSince(iso: string): string {
     return new Date(iso).toLocaleDateString(undefined, { year: "numeric", month: "long" });
 }
 
-const TERM_CLASS = "text-xs font-semibold uppercase tracking-[0.14em] text-base-content/45";
+const TERM_CLASS = "text-xs font-semibold uppercase tracking-[0.14em] text-muted";
 const VALUE_CLASS = "mt-2 leading-6";
 
 type ProfileSummaryCardProps = {
@@ -18,7 +18,7 @@ export default function ProfileSummaryCard({ profile }: ProfileSummaryCardProps)
         <SectionCard
             title="About you"
             action={
-                <Link to="/profile" className="text-sm font-semibold text-primary hover:underline hover:underline-offset-4">
+                <Link to="/profile" className="text-sm font-semibold text-primary-text hover:underline hover:underline-offset-4">
                     Edit profile
                 </Link>
             }

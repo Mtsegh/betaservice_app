@@ -30,7 +30,7 @@ function EditButton({ onClick }: { onClick: () => void }) {
         <button
             type="button"
             onClick={onClick}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-text hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
         >
             <Pencil className="size-3.5" aria-hidden="true" />
             Edit
@@ -122,7 +122,7 @@ export default function ProfilePage() {
                     >
                         <dl className="space-y-5 text-sm">
                             <div>
-                                <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-base-content/45">
+                                <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
                                     Bio
                                 </dt>
                                 <dd className="mt-1.5 max-w-xl leading-6 text-base-content/75">
@@ -130,7 +130,7 @@ export default function ProfilePage() {
                                 </dd>
                             </div>
                             <div>
-                                <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-base-content/45">
+                                <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
                                     Date of birth
                                 </dt>
                                 <dd className="mt-1.5 leading-6 text-base-content/75">
@@ -159,10 +159,10 @@ export default function ProfilePage() {
                             <address className="text-sm not-italic leading-6 text-base-content/75">
                                 <p>{livingAddress.street_address}</p>
                                 {livingAddress.apartment_address && <p>{livingAddress.apartment_address}</p>}
-                                {locationLabel && <p className="text-base-content/55">{locationLabel}</p>}
+                                {locationLabel && <p className="text-muted">{locationLabel}</p>}
                             </address>
                         ) : (
-                            <p className="text-sm text-base-content/55">No living address on file.</p>
+                            <p className="text-sm text-muted">No living address on file.</p>
                         )}
                     </SectionCard>
                 )}
@@ -173,14 +173,14 @@ export default function ProfilePage() {
                             <VerificationBenefits variant="callout" />
                             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
                                 <VerificationStatusCard />
-                                <span className="text-base-content/55">
+                                <span className="text-muted">
                                     {listing?.stats?.total_reviews ?? 0}{" "}
                                     {listing?.stats?.total_reviews === 1 ? "review" : "reviews"}
                                 </span>
                             </div>
 
                             <div>
-                                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-base-content/45">
+                                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
                                     Services offered
                                 </p>
                                 {providerServiceNames.length > 0 ? (
@@ -196,14 +196,14 @@ export default function ProfilePage() {
                                         ))}
                                     </ul>
                                 ) : (
-                                    <p className="mt-2 text-sm text-base-content/55">No services selected.</p>
+                                    <p className="mt-2 text-sm text-muted">No services selected.</p>
                                 )}
                             </div>
 
                             <label className="flex cursor-pointer items-center justify-between gap-4 border-t border-base-300 pt-5">
                                 <span className="flex flex-col">
                                     <span className="text-sm font-medium">Available for work</span>
-                                    <span className="mt-0.5 text-xs leading-5 text-base-content/55">
+                                    <span className="mt-0.5 text-xs leading-5 text-muted">
                                         Currently {listing?.is_available ? "accepting" : "not accepting"} requests
                                     </span>
                                 </span>

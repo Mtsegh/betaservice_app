@@ -111,7 +111,9 @@ def nearby_providers(*, state, lga, town, exclude_user=None):
     if exclude_user is not None:
         queryset = queryset.exclude(profile__user=exclude_user)
 
-    queryset = with_review_stats(queryset)
+    # A provider can have several addresses in the same state; the address
+    # join would otherwise repeat the row and consume extra result slots.
+    queryset = with_review_stats(queryset).distinct()
 
     # Proximity is the primary signal: same town first, then same LGA, then
     # the rest of the state. Within each proximity tier the standard

@@ -51,9 +51,9 @@ export default function AuthedNavbar() {
                             <ProfileAvatar photo={profile?.profile_photo} firstName={firstName} lastName={lastName} size="sm" />
                             <span className="flex flex-col items-start leading-tight">
                                 <span className="text-sm font-medium">{fullName}</span>
-                                <span className="text-xs text-base-content/50">{roleLabel}</span>
+                                <span className="text-xs text-muted">{roleLabel}</span>
                             </span>
-                            <ChevronDown className="size-4 text-base-content/50" />
+                            <ChevronDown className="size-4 text-muted" />
                         </MenuButton>
 
                         <MenuItems
@@ -145,7 +145,7 @@ export default function AuthedNavbar() {
                                 <ProfileAvatar photo={profile?.profile_photo} firstName={firstName} lastName={lastName} size="sm" />
                                 <span className="flex flex-col leading-tight">
                                     <span className="font-medium">{fullName}</span>
-                                    <span className="text-xs text-base-content/50">{roleLabel}</span>
+                                    <span className="text-xs text-muted">{roleLabel}</span>
                                 </span>
                             </div>
                             <div className="flex flex-col gap-4">

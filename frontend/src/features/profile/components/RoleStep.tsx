@@ -63,20 +63,20 @@ export default function RoleStep({ value, onChange }: RoleStepProps) {
                             <span className="flex flex-col">
                                 <span className="flex items-center gap-2 font-semibold">
                                     <Icon
-                                        className={`size-4 ${selected ? "text-secondary" : "text-base-content/40"}`}
+                                        className={`size-4 ${selected ? "text-secondary" : "text-muted"}`}
                                         aria-hidden="true"
                                     />
                                     {title}
                                 </span>
-                                <span className="mt-1 text-sm leading-6 text-base-content/65">{description}</span>
-                                <span className="mt-1 text-xs leading-5 text-base-content/45">{note}</span>
+                                <span className="mt-1 text-sm leading-6 text-muted">{description}</span>
+                                <span className="mt-1 text-xs leading-5 text-muted">{note}</span>
                             </span>
                         </label>
                     );
                 })}
             </div>
 
-            <p className="mt-4 text-xs leading-5 text-base-content/50">
+            <p className="mt-4 text-xs leading-5 text-muted">
                 Your account type is chosen once and cannot be changed later.
             </p>
         </fieldset>

@@ -38,7 +38,7 @@ export default function ProfileSetupPage() {
 
     if (isPending) {
         return (
-            <div className="flex min-h-[50vh] items-center justify-center gap-3 text-sm text-base-content/60" role="status">
+            <div className="flex min-h-[50vh] items-center justify-center gap-3 text-sm text-muted" role="status">
                 <LoaderCircle className="size-5 animate-spin" />
                 <span>Preparing your setup...</span>
             </div>
@@ -108,7 +108,7 @@ export default function ProfileSetupPage() {
             <SetupProgress steps={steps} current={currentStep} onStepClick={(index) => setStepIndex(index)} />
 
             <header className="mt-10 border-b border-base-300 pb-8">
-                <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-base-content/50">
+                <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-muted">
                     <span className="h-px w-6 shrink-0 bg-secondary" aria-hidden="true" />
                     Step {String(currentStep + 1).padStart(2, "0")} of {String(steps.length).padStart(2, "0")}
                 </p>

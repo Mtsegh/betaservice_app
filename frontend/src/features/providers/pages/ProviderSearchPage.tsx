@@ -62,7 +62,7 @@ export default function ProviderSearchPage() {
                 <div className="mt-12 grid gap-12 lg:grid-cols-[19rem_minmax(0,1fr)] lg:items-start lg:gap-16">
                     <aside className="lg:sticky lg:top-28">
                         <div className="border-t border-base-300 pt-6">
-                            <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-base-content/50">
+                            <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">
                                 Search filters
                             </h2>
                             <div className="mt-6">
@@ -78,7 +78,7 @@ export default function ProviderSearchPage() {
                             </div>
                         </div>
 
-                        <p className="mt-4 px-1 text-xs leading-6 text-base-content/50">
+                        <p className="mt-4 px-1 text-xs leading-6 text-muted">
                             No account needed to browse. Contact details appear on each profile.
                         </p>
                     </aside>
@@ -118,19 +118,19 @@ export default function ProviderSearchPage() {
                                 <>
                                     <div className="flex flex-wrap items-end justify-between gap-4 border-b border-base-300 pb-6">
                                         <div>
-                                            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-base-content/50">
+                                            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">
                                                 Results
                                             </p>
                                             <p className="mt-2 flex items-baseline gap-2">
                                                 <span className="text-4xl font-extrabold tabular-nums tracking-tight">
                                                     {data.count}
                                                 </span>
-                                                <span className="text-sm text-base-content/60">
+                                                <span className="text-sm text-muted">
                                                     {data.count === 1 ? "provider" : "providers"}
                                                 </span>
                                             </p>
                                         </div>
-                                        <p className="text-sm text-base-content/50">Page {page}</p>
+                                        <p className="text-sm text-muted">Page {page}</p>
                                     </div>
 
                                     <ProviderList providers={data.results} />
@@ -147,7 +147,7 @@ export default function ProviderSearchPage() {
                                         >
                                             Previous
                                         </button>
-                                        <span className="text-sm text-base-content/50">Page {page}</span>
+                                        <span className="text-sm text-muted">Page {page}</span>
                                         <button
                                             type="button"
                                             className="btn btn-outline btn-sm"

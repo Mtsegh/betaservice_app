@@ -78,12 +78,12 @@ export default function ProviderVerificationPage() {
 
                 <div className="text-center">
                     <h1 className="text-2xl font-bold">Identity Verification</h1>
-                    <p className="mt-2 text-base-content/60">
+                    <p className="mt-2 text-muted">
                         Verify your identity with NIN and a selfie so customers can
                         trust you.
                     </p>
                     {currentStatus === "not_started" && (
-                        <p className="mt-3 text-xs text-base-content/50">
+                        <p className="mt-3 text-xs text-muted">
                             Verification is optional. You can do this any time from your dashboard.
                         </p>
                     )}
@@ -104,20 +104,20 @@ export default function ProviderVerificationPage() {
                             <AlertCircle className="size-6 shrink-0 text-error mt-0.5" />
                         )}
                         {currentStatus === "not_started" && (
-                            <Clock className="size-6 shrink-0 text-base-content/40 mt-0.5" />
+                            <Clock className="size-6 shrink-0 text-muted mt-0.5" />
                         )}
                         <div>
                             <h2 className="text-lg font-semibold">{STATUS_LABELS[currentStatus]}</h2>
-                            <p className="mt-1 text-sm text-base-content/60">
+                            <p className="mt-1 text-sm text-muted">
                                 {STATUS_DESCRIPTIONS[currentStatus]}
                             </p>
                             {verifiedAt && (
-                                <p className="mt-2 text-xs text-base-content/45">
+                                <p className="mt-2 text-xs text-muted">
                                     Verified on {new Date(verifiedAt).toLocaleDateString()}
                                 </p>
                             )}
                             {attempts > 0 && (
-                                <p className="mt-1 text-xs text-base-content/45">
+                                <p className="mt-1 text-xs text-muted">
                                     Attempts used: {attempts} / {maxAttempts}
                                 </p>
                             )}
@@ -133,7 +133,7 @@ export default function ProviderVerificationPage() {
 
                 {currentStatus === "not_started" && (
                     <div className="space-y-4">
-                        <p className="text-sm text-base-content/60">
+                        <p className="text-sm text-muted">
                             We never see or store your NIN. Ninja handles the ID
                             check, selfie, and liveness check on their secure page.
                         </p>
@@ -157,7 +157,7 @@ export default function ProviderVerificationPage() {
 
                 {currentStatus === "pending" && (
                     <div className="space-y-4">
-                        <p className="text-sm text-base-content/60">
+                        <p className="text-sm text-muted">
                             Complete the selfie and liveness check on the verification
                             page that just opened. We&apos;ll check your status
                             automatically.
@@ -177,7 +177,7 @@ export default function ProviderVerificationPage() {
                             Refresh status
                         </button>
                         {pollEnabled && (
-                            <p className="text-xs text-base-content/45 text-center">
+                            <p className="text-xs text-muted text-center">
                                 Checking status...
                             </p>
                         )}
@@ -186,7 +186,7 @@ export default function ProviderVerificationPage() {
 
                 {currentStatus === "needs_review" && (
                     <div className="space-y-4">
-                        <p className="text-sm text-base-content/60">
+                        <p className="text-sm text-muted">
                             A team member is reviewing your result. You&apos;ll be notified
                             when a decision is made. This is not a failure.
                         </p>
@@ -195,7 +195,7 @@ export default function ProviderVerificationPage() {
 
                 {currentStatus === "rejected" && (
                     <div className="space-y-4">
-                        <p className="text-sm text-base-content/60">
+                        <p className="text-sm text-muted">
                             {canRetry
                                 ? `You can try again. Attempts remaining: ${attemptsRemaining} / ${maxAttempts}`
                                 : "You&apos;ve reached the attempt limit. Contact support."}

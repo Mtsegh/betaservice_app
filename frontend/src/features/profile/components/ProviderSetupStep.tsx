@@ -56,11 +56,11 @@ export default function ProviderSetupStep({
             <div>
                 <div className="flex items-baseline justify-between gap-4">
                     <p className="text-sm font-medium">Services you offer</p>
-                    <p className="text-xs tabular-nums text-base-content/45">{form.values.services.length} selected</p>
+                    <p className="text-xs tabular-nums text-muted">{form.values.services.length} selected</p>
                 </div>
 
                 {isPending ? (
-                    <p className="mt-3 text-sm text-base-content/60">Loading services...</p>
+                    <p className="mt-3 text-sm text-muted">Loading services...</p>
                 ) : isError ? (
                     <p className="mt-3 text-sm text-error">Could not load services. Please refresh and try again.</p>
                 ) : (
@@ -92,7 +92,7 @@ export default function ProviderSetupStep({
                                             {service.service_name}
                                         </span>
                                         {service.description && (
-                                            <span className="mt-0.5 text-xs leading-5 text-base-content/55">
+                                            <span className="mt-0.5 text-xs leading-5 text-muted">
                                                 {service.description}
                                             </span>
                                         )}
@@ -112,7 +112,7 @@ export default function ProviderSetupStep({
             <label className="flex cursor-pointer items-center justify-between gap-4 border-t border-base-300 pt-5">
                 <span className="flex flex-col">
                     <span className="text-sm font-medium">Available for work</span>
-                    <span className="mt-0.5 text-xs leading-5 text-base-content/55">
+                    <span className="mt-0.5 text-xs leading-5 text-muted">
                         Turn this off to pause new requests without removing your services.
                     </span>
                 </span>
@@ -124,7 +124,7 @@ export default function ProviderSetupStep({
                 />
             </label>
 
-            <p className="mt-4 text-xs text-base-content/50 border-t border-base-300 pt-3">
+            <p className="mt-4 text-xs text-muted border-t border-base-300 pt-3">
                 Identity verification is coming soon. Check back later.
             </p>
 

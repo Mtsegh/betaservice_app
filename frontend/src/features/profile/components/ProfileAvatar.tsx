@@ -29,7 +29,7 @@ export default function ProfileAvatar({ photo, firstName, lastName, size = "md" 
 
     return (
         <div
-            className={`${sizeClass} flex items-center justify-center rounded-full bg-primary/10 font-semibold text-primary ring-2 ring-base-300`}
+            className={`${sizeClass} flex items-center justify-center rounded-full bg-primary/10 font-semibold text-primary-text ring-2 ring-base-300`}
             aria-hidden="true"
         >
             {initialsFor(firstName, lastName)}

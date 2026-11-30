@@ -14,11 +14,11 @@ type EmptyStateProps = {
 export default function EmptyState({ icon, title, description, action }: EmptyStateProps) {
     return (
         <div className="border-l-2 border-base-300 py-1 pl-5">
-            <div className="flex items-center gap-2 text-base-content/45">
+            <div className="flex items-center gap-2 text-muted">
                 {icon}
                 <p className="text-sm font-semibold text-base-content">{title}</p>
             </div>
-            <p className="mt-2 max-w-sm text-sm leading-6 text-base-content/60">{description}</p>
+            <p className="mt-2 max-w-sm text-sm leading-6 text-muted">{description}</p>
             {action && <div className="mt-4">{action}</div>}
         </div>
     );

@@ -11,7 +11,7 @@ type FooterColumnProps = {
 };
 
 const LINK_CLASS =
-    "text-sm text-base-content/60 transition-colors hover:text-base-content hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
+    "text-sm text-muted transition-colors hover:text-base-content hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
 
 const EXPLORE_LINKS: FooterLink[] = [
     { label: "Home", to: "/" },
@@ -57,7 +57,7 @@ function hasHref(link: FooterLink): link is { label: string; href: string } {
 function FooterColumn({ title, links }: FooterColumnProps) {
     return (
         <nav aria-label={title}>
-            <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-base-content/45">{title}</h2>
+            <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">{title}</h2>
             <ul className="mt-4 space-y-3">
                 {links.map((link) => (
                     <li key={link.label}>
@@ -88,7 +88,7 @@ export default function Footer() {
                         <Link to="/" className="inline-flex" aria-label={`${siteConfig.name} home`}>
                             <img src={logo} alt={siteConfig.name} className="h-8 w-auto" />
                         </Link>
-                        <p className="mt-4 max-w-sm text-sm leading-7 text-base-content/60">
+                        <p className="mt-4 max-w-sm text-sm leading-7 text-muted">
                             {siteConfig.description}
                         </p>
 
@@ -103,7 +103,7 @@ export default function Footer() {
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             aria-label={`${siteConfig.name} on ${social.label} (opens in a new tab)`}
-                                            className="flex size-10 items-center justify-center text-base-content/45 transition-colors hover:text-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                                            className="flex size-10 items-center justify-center text-muted transition-colors hover:text-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                                         >
                                             <Icon className="size-4" />
                                         </a>
@@ -121,7 +121,7 @@ export default function Footer() {
                 </div>
 
                 <div className="mt-12 flex flex-col gap-4 border-t border-base-300 pt-6 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="text-sm text-base-content/50">
+                    <p className="text-sm text-muted">
                         &copy; {year} {siteConfig.name}. All rights reserved.
                     </p>
                     <nav aria-label="Legal">

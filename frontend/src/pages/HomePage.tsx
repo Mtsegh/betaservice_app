@@ -108,7 +108,7 @@ export default function HomePage() {
                 <div className="mx-auto grid w-full max-w-7xl items-center gap-14 px-5 pb-16 pt-10 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:px-12 lg:pb-24 lg:pt-16">
                     <div className="lg:col-span-7 lg:pr-6">
                         <h1 className="text-[2.25rem] font-extrabold leading-[1.05] tracking-tight text-base-content sm:text-[3.25rem] xl:text-[3.75rem]">
-                            Find <span className="text-secondary">trusted</span> service providers near you
+                            Find <span className="text-secondary-text">trusted</span> service providers near you
                         </h1>
 
                         <p className="mt-6 max-w-lg text-lg leading-8 text-base-content/70">
@@ -116,9 +116,15 @@ export default function HomePage() {
                             professional directly.
                         </p>
 
-                        <form onSubmit={handleFindProviders} className="mt-8 flex flex-col gap-2 sm:flex-row">
+                        <form
+                            onSubmit={handleFindProviders}
+                            className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-end"
+                        >
                             <div className="sm:flex-[1.1]">
-                                <label htmlFor="home-service" className="sr-only">
+                                <label
+                                    htmlFor="home-service"
+                                    className="mb-1.5 block text-sm font-medium text-base-content"
+                                >
                                     Service
                                 </label>
                                 <SearchableSelect
@@ -130,12 +136,16 @@ export default function HomePage() {
                                         setError(null);
                                     }}
                                     placeholder={servicesPending ? "Loading services..." : "What do you need?"}
+                                    toggleLabel="Show service options"
                                     style="h-12"
                                 />
                             </div>
 
                             <div className="sm:flex-[0.9]">
-                                <label htmlFor="home-state" className="sr-only">
+                                <label
+                                    htmlFor="home-state"
+                                    className="mb-1.5 block text-sm font-medium text-base-content"
+                                >
                                     State
                                 </label>
                                 <SearchableSelect
@@ -147,6 +157,7 @@ export default function HomePage() {
                                         setError(null);
                                     }}
                                     placeholder={statesPending ? "Loading states..." : "Your state"}
+                                    toggleLabel="Show state options"
                                     style="h-12"
                                 />
                             </div>
@@ -210,7 +221,7 @@ export default function HomePage() {
                     action={
                         <Link
                             to="/providers"
-                            className="inline-flex items-center gap-1.5 rounded-sm text-sm font-semibold text-primary hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                            className="inline-flex items-center gap-1.5 rounded-sm text-sm font-semibold text-primary-text hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                         >
                             View all services
                             <ArrowRight className="size-4" aria-hidden="true" />
@@ -248,7 +259,7 @@ export default function HomePage() {
                                     to={`/providers?service=${item.id}`}
                                     className="group flex items-center gap-4 py-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                                 >
-                                    <span className="w-6 shrink-0 text-xs font-semibold tabular-nums text-base-content/45">
+                                    <span className="w-6 shrink-0 text-xs font-semibold tabular-nums text-muted">
                                         {String(index + 1).padStart(2, "0")}
                                     </span>
                                     <span className="flex-1 text-lg font-semibold">{item.service_name}</span>
@@ -274,7 +285,7 @@ export default function HomePage() {
                 <ol className="mt-12 grid gap-10 sm:grid-cols-3 sm:gap-10">
                     {STEPS.map((step, index) => (
                         <li key={step.title} className="border-t border-base-300 pt-6">
-                            <span className="text-sm font-semibold tabular-nums text-secondary">
+                            <span className="text-sm font-semibold tabular-nums text-secondary-text">
                                 {String(index + 1).padStart(2, "0")}
                             </span>
                             <h3 className="mt-3 text-xl font-semibold">{step.title}</h3>
@@ -304,7 +315,7 @@ export default function HomePage() {
                         />
                         <Link
                             to="/about-us"
-                            className="mt-6 inline-flex items-center gap-1.5 rounded-sm text-sm font-semibold text-primary hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                            className="mt-6 inline-flex items-center gap-1.5 rounded-sm text-sm font-semibold text-primary-text hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                         >
                             More about Betaservice
                             <ArrowRight className="size-4" aria-hidden="true" />
